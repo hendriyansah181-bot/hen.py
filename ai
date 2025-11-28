@@ -1,0 +1,98 @@
+def garis():
+    print("-" * 66)
+
+# HEADER
+print("-----------------------------------------------------")
+print("                  UNIVERSITAS KITA BERSATU            ")
+print("                FAKULTAS TEKNOLOGI INFORMASI          ")
+print("                  PROGRAM STUDI S1 INFORMATIKA        ")
+print("------------------------------------------------------")
+print("             KARTU RENCANA STUDI (KRS)               \n")
+print("             SEMESTER : Ganjil 2024/2025             \n")
+print("-------------------------------------------------------")
+print("| IDENTITAS MAHASISWA")
+print("-------------------------------------------------------")
+print("| NIM (Nomor Induk Mahasiswa) : 17250378")
+print("| Nama Mahasiswa              : Hendri")
+print("-------------------------------------------------------")
+print("-----------------------------------------------------------")
+print("| DAFTAR MATA KULIAH TERSEDIA                              |")
+print("-----------------------------------------------------------")
+print("| kode  | Nama Mata Kuliah               | SKS | Keterangan |")
+print("|-------|--------------------------------|-----|------------|")
+print("| IF203 | Aljabar Linear                 | 3   | Wajib      |")
+print("| IF204 | Struktur Data                  | 4   | Wajib      |")
+print("| IF205 | Pemrograman Berorientasi Objek | 3   | Wajib      |")
+print("| IF206 | Sistem Operasi                 | 3   | Wajib      |")
+print("| MKU101| Kewirausahaan                  | 2   | Pilihan    |")
+print("-----------------------------------------------------------")
+
+# Input jumlah mata kuliah
+ulang = int(input("Masukkan jumlah mata kuliah yang diambil: "))
+
+# List untuk menampung hasil
+data_pilihan = []
+total_sks = 0
+
+for i in range(ulang):
+    print(f"\nMata kuliah ke-{i+1}")
+    kode = input("Masukkan kode MK [IF203/IF204/IF205/IF206/MKU101]: ").upper()
+    kelas = input("Kelas (A/B/C): ").upper()
+
+    # Data mata kuliah
+    if kode == "IF203":
+        nama_mata_kuliah = "Aljabar Linear"
+        sks = 3
+        keterangan = "Wajib"
+
+    elif kode == "IF204":
+        nama_mata_kuliah = "Struktur Data"
+        sks = 4
+        keterangan = "Wajib"
+
+    elif kode == "IF205":
+        nama_mata_kuliah = "Pemrograman Berorientasi Objek"
+        sks = 3
+        keterangan = "Wajib"
+
+    elif kode == "IF206":
+        nama_mata_kuliah = "Sistem Operasi"
+        sks = 3
+        keterangan = "Wajib"
+
+    elif kode == "MKU101":
+        nama_mata_kuliah = "Kewirausahaan"
+        sks = 2
+        keterangan = "Pilihan"
+
+    else:
+        nama_mata_kuliah = "Kode salah"
+        sks = 0
+        keterangan = "-"
+
+    data_pilihan.append([kode, nama_mata_kuliah, sks, kelas, keterangan])
+    total_sks += sks
+
+print("\n-----------------------------------------------------------------------")
+print("| RENCANA STUDI MAHASISWA                                             |")
+print("| (Mata Kuliah yang akan diambil pada semester ini)                   |")
+print("-----------------------------------------------------------------------")
+print("No  Kode MK   Nama Mata Kuliah                 SKS   Kelas  Keterangan")
+
+no = 1
+for p in data_pilihan:
+    print(f"{no:<3} {p[0]:<8} {p[1]:<30} {p[2]:<5} {p[3]:<6} {p[4]}")
+    no += 1
+
+print("-----------------------------------------------------------------------")
+print(f"JUMLAH TOTAL SKS : {total_sks}")
+print("-----------------------------------------------------------------------")
+print("==================================================")
+print("                 DATA MAHASISWA                   ")
+print("==================================================")
+print("NIM             : 17250378")
+print("Nama Mahasiswa  : Hendri")
+print("Program Studi   : Informatika")
+print("Dosen Wali      : Dr. Budi Santoso, M.Kom.")
+print("==================================================")
+print("KRS berhasil dicetak. Selamat belajar!")
